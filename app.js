@@ -79,7 +79,7 @@ const DAY_PERSONAL_TASKS_TABLE = 'day_personal_tasks';
 const APP_LOGIN_EXPIRY_DAYS = 30;
 const DEFAULT_USERS = [
     { initials: 'AP', email: 'alvaro.perez@wtwco.com' },
-    { initials: 'AR', email: 'ana.real@wtwco.com' },
+    { initials: 'GS', email: 'galo.serje@wtwco.com' },
     { initials: 'HR', email: 'huri.rodriguez@wtwco.com' },
     { initials: 'IS', email: 'ignacio.sanchez@wtwco.com' },
     { initials: 'MR', email: 'mileni.rodriguez@wtwco.com' },
@@ -582,8 +582,8 @@ async function updateIndicator(event, projectId, field, value) {
             { w: 16, font: 8,   hdrH: 24 },   // medium:  números más grandes
             { w: 28, font: 10,  hdrH: 30 },   // detail:  números claramente legibles
         ];
-        const teamMembers = ['IS', 'HR', 'PU', 'AR', 'MR', 'AP']; // Ajusta según tu equipo
-        const excludedResponsibles = ['DH'];
+        const teamMembers = ['IS', 'HR', 'PU', 'GS', 'MR', 'AP']; // Ajusta según tu equipo
+        const excludedResponsibles = ['DH', 'AR'];
 
         function isExcludedResponsible(value) {
             return excludedResponsibles.includes((value || '').trim().toUpperCase());
