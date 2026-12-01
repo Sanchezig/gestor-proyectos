@@ -17,6 +17,14 @@ $deployFiles = @(
 
 Write-Host "🚀 Deploying Gestor Proyectos..." -ForegroundColor Cyan
 
+# Versionar app.js, config.js y styles.css en index.html para que el navegador no use copias antiguas en caché
+$version = Get-Date -Format "yyyyMMddHHmmss"
+$indexPath = (Resolve-Path "index.html").Path
+$html = [IO.File]::ReadAllText($indexPath)
+$html = [regex]::Replace($html, '(src|href)="(app\.js|config\.js|styles\.css)(\?v=[^"]*)?"', "`$1=`"`$2?v=$version`"")
+[IO.File]::WriteAllText($indexPath, $html, (New-Object System.Text.UTF8Encoding($false)))
+Write-Host "✓ Versión de recursos: $version" -ForegroundColor Green
+
 # Sincronizar index.html → HTML legacy para mantener ambos alineados
 Copy-Item "index.html" "PROD - Gestor Proyectos.html" -Force -ErrorAction Stop
 Write-Host "✓ Sincronizado index.html → PROD - Gestor Proyectos.html" -ForegroundColor Green

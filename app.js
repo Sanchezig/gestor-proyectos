@@ -5356,7 +5356,7 @@ function sortDailyProjects(projects) {
             }
         }
 
-        function setupLoginScreen() {
+        async function setupLoginScreen() {
             const loginScreen = document.getElementById('loginScreen');
             const appShell = document.getElementById('appShell');
 
@@ -5366,8 +5366,15 @@ function sortDailyProjects(projects) {
             }
 
             if (hasValidLoginSession()) {
-                void enterApplication();
-                return;
+                // La sesión guardada solo vale si el usuario sigue existiendo (p. ej. no se ha dado de baja).
+                await loadUserDirectory();
+                if (userDirectory[normalizeInitials(currentUser)]) {
+                    void enterApplication();
+                    return;
+                }
+                clearLoginSession();
+                localStorage.removeItem(APP_CURRENT_USER_STORAGE_KEY);
+                currentUser = null;
             }
 
             const loginForm = document.getElementById('loginForm');
