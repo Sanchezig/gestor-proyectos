@@ -232,8 +232,20 @@ async function loadUserDirectory() {
         }
     }
 
-    if (Object.keys(userDirectory).length === 0) {
-        userDirectory = await buildDefaultUserDirectory();
+    if (userDirectorySource !== 'supabase') {
+        // Sin directorio en Supabase, la lista del equipo la marca DEFAULT_USERS:
+        // se eliminan usuarios dados de baja de la copia local y se añaden los nuevos,
+        // conservando la contraseña local de quien ya existía.
+        const defaults = await buildDefaultUserDirectory();
+        const reconciled = {};
+        Object.keys(defaults).forEach(initials => {
+            const local = userDirectory[initials];
+            reconciled[initials] = {
+                ...defaults[initials],
+                passwordHash: (local && local.passwordHash) || defaults[initials].passwordHash
+            };
+        });
+        userDirectory = reconciled;
         userDirectorySource = 'local';
         saveUserDirectoryToLocalStorage();
     }
