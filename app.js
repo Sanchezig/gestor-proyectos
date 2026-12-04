@@ -4740,7 +4740,7 @@ function sortDailyProjects(projects) {
                         v.vacation_type !== 'willis_choice' &&
                         getVacationAccrualYear(v) === vacationBalanceYear
                     )
-                    .reduce((sum, v) => sum + (Number(v.days_count) || 0), 0);
+                    .reduce((sum, v) => sum + getVacationDays(v), 0);
 
                 const willisChoiceDays = teamVacations
                     .filter(v =>
@@ -4748,7 +4748,7 @@ function sortDailyProjects(projects) {
                         v.vacation_type === 'willis_choice' &&
                         getVacationAccrualYear(v) === vacationBalanceYear
                     )
-                    .reduce((sum, v) => sum + (Number(v.days_count) || 0), 0);
+                    .reduce((sum, v) => sum + getVacationDays(v), 0);
 
                 return {
                     member,
@@ -4791,6 +4791,21 @@ function sortDailyProjects(projects) {
             </table>
         </div>
     `;
+        }
+
+        // Días laborables (L-V) entre start_date y end_date, ambos incluidos.
+        // Se calcula desde las fechas en vez de confiar en days_count, que en
+        // registros antiguos podía contener un valor introducido a mano.
+        function getVacationDays(vacation) {
+            const start = new Date(`${vacation.start_date}T00:00:00`);
+            const end = new Date(`${vacation.end_date || vacation.start_date}T00:00:00`);
+            if (isNaN(start) || isNaN(end) || end < start) return 0;
+            let days = 0;
+            for (const d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+                const weekday = d.getDay();
+                if (weekday !== 0 && weekday !== 6) days++;
+            }
+            return days;
         }
 
         function getVacationAccrualYear(vacation) {
@@ -4950,7 +4965,7 @@ function sortDailyProjects(projects) {
 
             // Si existe vacación, permitir eliminarla siempre
             if (existing) {
-                const confirmDelete = confirm(`¿Eliminar ${existing.days_count} día(s) de vacaciones?`);
+                const confirmDelete = confirm(`¿Eliminar ${getVacationDays(existing)} día(s) de vacaciones?`);
                 if (confirmDelete) {
                     deleteVacation(existing.id);
                 }
