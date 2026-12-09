@@ -2420,6 +2420,10 @@ function setDashboardFilter(field, value) {
                     update.bau_owner = value || null;
                     project.bauOwner = value || '';
                     break;
+                case 'bauMaintainer':
+                    update.bau_maintainer = value.trim() || null;
+                    project.bauMaintainer = value.trim();
+                    break;
 
                 case 'volume':
                     update.volume = value;
@@ -3547,9 +3551,15 @@ function renderLastStatusWidget() {
         <div class="ficha-field">
             <div class="ficha-label">Responsable BAU</div>
             <div class="ficha-value">
-                <select aria-label="Responsable BAU" title="Quién mantiene la solución cuando termina el proyecto" onchange="updateProjectField('${project.id}','bauOwner', this.value)">
+                <select aria-label="Responsable BAU" title="Quién mantiene la solución cuando termina el proyecto" onchange="updateProjectField('${project.id}','bauOwner', this.value); document.getElementById('bauMaintainerField').hidden = !this.value;">
                     ${renderBauOwnerOptions(project.bauOwner)}
                 </select>
+            </div>
+        </div>
+        <div class="ficha-field" id="bauMaintainerField" ${project.bauOwner ? '' : 'hidden'}>
+            <div class="ficha-label">Responsable Mantenimiento</div>
+            <div class="ficha-value">
+                <input type="text" aria-label="Responsable Mantenimiento" placeholder="Equipo o persona" title="Equipo o persona que se encarga del mantenimiento" value="${escapeHtml(project.bauMaintainer || '')}" onchange="updateProjectField('${project.id}','bauMaintainer', this.value)">
             </div>
         </div>
     </div>
@@ -4422,6 +4432,7 @@ function sortDailyProjects(projects) {
                 // "Mantenimiento" es el nombre antiguo de la fase BAU
                 phase: p.phase === 'Mantenimiento' ? 'BAU' : (p.phase || "Idea"),
                 bauOwner: p.bau_owner || '',
+                bauMaintainer: p.bau_maintainer || '',
                 stakeholders: p.stakeholders || "",
                 volume: p.volume || "",
                 prerequisites: p.prerequisites || [],

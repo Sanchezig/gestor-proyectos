@@ -31,6 +31,6 @@ const PROJECT_PHASES = ['Idea', 'En Progreso', 'On Hold', 'Hypercare', 'BAU', 'C
 // Quién lleva el BAU una vez terminado el proyecto
 const BAU_OWNERS = [
     { value: '', label: 'Sin definir' },
-    { value: 'propio', label: 'Nuestro equipo' },
+    { value: 'propio', label: 'POI' },
     { value: 'otro', label: 'Otro equipo' }
 ];

@@ -1466,6 +1466,10 @@ button:disabled {
     flex-direction: column;
 }
 
+.ficha-field[hidden] {
+    display: none;
+}
+
 .ficha-label {
     font-size: 11px;
     font-weight: 600;
