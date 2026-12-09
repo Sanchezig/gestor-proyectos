@@ -1496,6 +1496,12 @@ button:disabled {
     background: #f8f6ff;
 }
 
+/* Misma altura para cajas de texto, fechas y desplegables (los select salen 2px más altos por defecto) */
+.ficha-value input,
+.ficha-value select {
+    height: 31px;
+}
+
 .ficha-value textarea {
     min-height: 60px;
     resize: vertical;
