@@ -427,6 +427,7 @@ function handleIndicatorKey(event, type) {
 // =====================================================
 
 let sidebarCollapsed = {
+    idea: false,
     activos: false,
     bau: false,
     completados: false
@@ -438,6 +439,13 @@ function getProjectGroup(project) {
     if (phase === 'Cerrado') return 'completados';
     if (phase === 'BAU') return 'bau';
     return 'activos';
+}
+
+// Sección del menú lateral: como getProjectGroup, pero las ideas van en su propia sección.
+// Solo afecta al menú; en Daily y Dashboard las ideas siguen contando como activos.
+function getSidebarGroup(project) {
+    if (project && project.phase === 'Idea') return 'idea';
+    return getProjectGroup(project);
 }
 
 function countOpenIncidents(projectId) {
@@ -1014,6 +1022,7 @@ function setDashboardFilter(field, value) {
 
         function renderProjectsList() {
             const lists = {
+                idea: document.getElementById('projectsListIdea'),
                 activos: document.getElementById('projectsListActive'),
                 bau: document.getElementById('projectsListBau'),
                 completados: document.getElementById('projectsListCompleted')
@@ -1030,7 +1039,7 @@ function setDashboardFilter(field, value) {
             });
 
             projects.forEach(project => {
-                const list = lists[getProjectGroup(project)];
+                const list = lists[getSidebarGroup(project)];
                 if (!list) return;
                 const li = document.createElement('li');
                 const isActive = currentProjectId === project.id ? 'active' : '';
@@ -1057,7 +1066,7 @@ function setDashboardFilter(field, value) {
 
         function toggleSidebarSection(section) {
             sidebarCollapsed[section] = !sidebarCollapsed[section];
-            const titleIds = { activos: 'sidebarTitleActivos', bau: 'sidebarTitleBau', completados: 'sidebarTitleCompletados' };
+            const titleIds = { idea: 'sidebarTitleIdea', activos: 'sidebarTitleActivos', bau: 'sidebarTitleBau', completados: 'sidebarTitleCompletados' };
             const title = document.getElementById(titleIds[section]);
             if (title) {
                 title.setAttribute('aria-expanded', String(!sidebarCollapsed[section]));
